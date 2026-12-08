@@ -6,12 +6,12 @@ attach: false
 tmux_options: -f <%= @settings["config"] %>
 # you can modify these
 startup_window: goto
-pre_window: export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+pre_window: export RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_zenoh_cpp}
 windows:
   - router:
       layout: tiled
       panes:
-        - ros2 run rmw_zenoh_cpp rmw_zenohd
+        - if [ "$RMW_IMPLEMENTATION" = "rmw_zenoh_cpp" ]; then ros2 run rmw_zenoh_cpp rmw_zenohd; else echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"; fi
   - simulator:
       layout: tiled
       panes:
