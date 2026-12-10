@@ -172,7 +172,7 @@ void Api::initialize(const rclcpp::Node::SharedPtr &node, std::shared_ptr<mrs_ua
   cbgrp_sc_     = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
   cbgrp_timers_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
 
-  error_publisher_ = std::make_unique<mrs_lib::errorgraph::ErrorPublisher>(node_, clock_, "HwApiManager", "MrsUavSimulatorHwApi");
+  error_publisher_ = common_handlers->error_publisher->createComponent("main");
   common_handlers_ = common_handlers;
 
   _uav_name_         = common_handlers->getUavName();
